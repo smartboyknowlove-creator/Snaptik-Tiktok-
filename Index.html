@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TikTok Downloader</title>
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+background:#000;
+font-family:Arial;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.box{
+background:#111;
+padding:25px;
+width:320px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 20px #ff0050;
+}
+
+h1{
+color:#ff0050;
+}
+
+input{
+width:100%;
+padding:15px;
+border:none;
+border-radius:10px;
+margin-top:20px;
+font-size:15px;
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:20px;
+border:none;
+border-radius:10px;
+background:#ff0050;
+color:white;
+font-size:17px;
+font-weight:bold;
+}
+
+video{
+width:100%;
+margin-top:20px;
+border-radius:15px;
+}
+
+#msg{
+color:white;
+margin-top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>TikTok Downloader</h1>
+
+<input
+type="text"
+id="url"
+placeholder="Paste TikTok link">
+
+<button onclick="downloadVideo()">
+Download Video
+</button>
+
+<div id="msg"></div>
+
+<div id="preview"></div>
+
+</div>
+
+<script>
+
+async function downloadVideo(){
+
+let url =
+document.getElementById("url").value;
+
+if(url == ""){
+alert("Paste TikTok link");
+return;
+}
+
+document.getElementById("msg").innerHTML =
+"Getting video...";
+
+try{
+
+let api =
+"https://www.tikwm.com/api/?url=" +
+encodeURIComponent(url);
+
+let response = await fetch(api);
+
+let data = await response.json();
+
+let video = data.data.play;
+
+document.getElementById("msg").innerHTML =
+"Download starting...";
+
+document.getElementById("preview").innerHTML =
+
+`
+<video controls>
+<source src="${video}" type="video/mp4">
+</video>
+`;
+
+let a = document.createElement("a");
+
+a.href = video;
+
+a.download = "tiktok_video.mp4";
+
+document.body.appendChild(a);
+
+a.click();
+
+document.body.removeChild(a);
+
+}catch(error){
+
+document.getElementById("msg").innerHTML =
+"Failed to download";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
